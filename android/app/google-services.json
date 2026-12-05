@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "326434444597",
-    "project_id": "stopmandiadmin",
-    "storage_bucket": "stopmandiadmin.firebasestorage.app"
+    "project_number": "297356421850",
+    "project_id": "stopmandi",
+    "storage_bucket": "stopmandi.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:326434444597:android:ea096d49ef1b3e7283e87c",
+        "mobilesdk_app_id": "1:297356421850:android:76f3e6843fae34c5ee53e3",
         "android_client_info": {
           "package_name": "com.onestopmandi.admin"
         }
@@ -15,7 +15,26 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBqA5sSWpaU1dljAkE35zaOCtwHPhplvTU"
+          "current_key": "AIzaSyDSlz9bCXFXxfYS66Z8B0nQQBfMdAWLCIg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:297356421850:android:dced598ae3f8bb69ee53e3",
+        "android_client_info": {
+          "package_name": "com.onestopmandi.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSlz9bCXFXxfYS66Z8B0nQQBfMdAWLCIg"
         }
       ],
       "services": {

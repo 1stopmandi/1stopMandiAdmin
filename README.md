@@ -30,7 +30,7 @@ This runs migrations `031` (deliver_by columns + new statuses) and `032` (device
 
 ### 4. Build and run the admin app
 
-The admin app **defaults to the production API** (`https://1s-89e678997d014bf3bd82bf5c6d3e78ba.ecs.ap-south-1.on.aws`) — same backend as the buyer app — so login and orders work without running a local server.
+The admin app **defaults to the production API** (`https://api.1stopmandi.com`) — same backend as the buyer app — so login and orders work without running a local server.
 
 ```bash
 cd 1stopMandiAdmin
@@ -51,10 +51,10 @@ flutter run --dart-define-from-file=.env.local
 simulator, macOS, and web. Use `10.0.2.2` for an Android emulator or your Mac's
 LAN IP for a physical device, as shown in `.env.example`.
 
-Run plain `flutter run` to use the AWS backend again. Your local backend must
+Run plain `flutter run` to use the production backend again. Your local backend must
 have a working `DATABASE_URL` in `Backend/.env`.
 
-You can also select AWS explicitly:
+You can also select production explicitly:
 
 ```bash
 flutter run --dart-define-from-file=.env.production

@@ -1,23 +1,21 @@
-/// AWS ECS production API — default for all builds (debug + release).
+/// Production API — default for all builds (debug + release).
 ///
 /// Override only for local backend development:
 /// `flutter run --dart-define-from-file=.env.local`
-/// Explicit AWS build:
-/// `flutter run --dart-define-from-file=.env.production`
-const String productionApiBaseUrl =
-    'https://1s-89e678997d014bf3bd82bf5c6d3e78ba.ecs.ap-south-1.on.aws';
+const String productionApiBaseUrl = 'https://api.1stopmandi.com';
 
 /// Compile-time override; wins over [productionApiBaseUrl] when non-empty.
 const String _apiBaseUrlFromEnv = String.fromEnvironment('API_BASE_URL');
 
-/// Base URL for the HTTP API — always ECS unless [API_BASE_URL] is passed at build time.
+/// Base URL for the HTTP API — production unless [API_BASE_URL] is passed at build time.
 String get apiBaseUrl {
   if (_apiBaseUrlFromEnv.isNotEmpty) return _apiBaseUrlFromEnv;
   return productionApiBaseUrl;
 }
 
-/// True when using the deployed AWS API (not a local override).
+/// True when using the deployed API (not a local override).
 bool get isProductionApi =>
     apiBaseUrl == productionApiBaseUrl ||
+    apiBaseUrl.contains('api.1stopmandi.com') ||
     apiBaseUrl.contains('.ecs.') ||
     apiBaseUrl.contains('.on.aws');

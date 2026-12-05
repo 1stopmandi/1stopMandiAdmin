@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/providers/providers.dart';
 import '../../../data/local/token_storage.dart';
 import '../../../data/models/user.dart';
+import '../../../services/fcm_service.dart';
 
 // null = not yet loaded, AsyncLoading = checking, data = user or null
 final authProvider = AsyncNotifierProvider<AuthNotifier, AdminUser?>(AuthNotifier.new);
@@ -26,6 +29,8 @@ class AuthNotifier extends AsyncNotifier<AdminUser?> {
         await _clear();
         return null;
       }
+      // Session restored — ensure FCM token is registered for this admin.
+      unawaited(appFcmService?.registerCurrentToken());
       return user;
     } catch (_) {
       await _clear();
@@ -43,6 +48,7 @@ class AuthNotifier extends AsyncNotifier<AdminUser?> {
     final user = await ref.read(authRepositoryProvider).verifyOtp(phone, otp);
     _guardAdmin(user);
     state = AsyncData(user);
+    unawaited(appFcmService?.registerCurrentToken());
     return user;
   }
 
@@ -51,10 +57,12 @@ class AuthNotifier extends AsyncNotifier<AdminUser?> {
         await ref.read(authRepositoryProvider).verifyEmailOtp(email, otp);
     _guardAdmin(user);
     state = AsyncData(user);
+    unawaited(appFcmService?.registerCurrentToken());
     return user;
   }
 
   Future<void> logout() async {
+    await appFcmService?.unregisterCurrentToken();
     await ref.read(authRepositoryProvider).logout();
     state = const AsyncData(null);
   }
